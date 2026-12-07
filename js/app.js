@@ -189,7 +189,7 @@
 
   /* ---------- LESSONS ---------- */
   function renderLessons() {
-    var html = '<p class="crumb"><a href="#home">الرئيسية</a> / شرح الدروس</p><h2 class="section-title">دروس الكتاب — 11 درساً في أربع وحدات</h2><div class="units">';
+    var html = '<p class="crumb"><a href="#home">الرئيسية</a> / شرح الدروس</p><h2 class="section-title">دروس الكتاب — 10 دروس في أربع وحدات</h2><div class="units">';
     S.units.forEach(function (u) {
       html += '<div class="card unit-card"><div class="uh" style="background:linear-gradient(135deg,' + u.color + ',#0d4a44)">' +
         "<b>" + esc(u.title) + "</b><div style=\"font-size:12px;opacity:.9\">صفحات <bdi dir=\"ltr\">" + esc(u.pages) + "</bdi></div></div><ul class=\"lesson-list\">";
