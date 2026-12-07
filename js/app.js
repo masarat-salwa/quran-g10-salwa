@@ -739,7 +739,8 @@
     setNav(r.view);
     window.scrollTo(0, 0);
     try {
-      if (r.view === "home") renderHome();
+      if (location.hash.indexOf("#islamic") === 0 && window.ISL) window.ISL.render(app);
+      else if (r.view === "home") { renderHome(); if (window.ISL) window.ISL.homeCard(app); }
       else if (r.view === "lessons") renderLessons();
       else if (r.view === "unit") renderLessons();
       else if (r.view === "lesson") renderLesson(r.a);
