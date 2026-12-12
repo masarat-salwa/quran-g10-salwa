@@ -312,3 +312,9 @@ hr.gold{border:0;border-top:1px solid var(--line);margin:14px 0}
   .site-nav a{flex:0 0 auto;white-space:nowrap;padding:4px 10px;font-size:13px}
 }
 @media (min-width:801px){ .choice{font-size:15px} }
+
+/* Phone footer wrap fix (2026-12): prevent horizontal overflow */
+@media (max-width:700px){
+  .site-footer.slimfoot{flex-wrap:wrap;white-space:normal;padding:6px 8px;row-gap:4px;max-width:100%;box-sizing:border-box}
+  .site-footer.slimfoot span{min-width:0;overflow-wrap:anywhere}
+}
