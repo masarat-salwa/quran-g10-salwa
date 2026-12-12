@@ -172,7 +172,7 @@
     pick.forEach(function (q, i) {
       h += '<div class="wq"><b>السؤال ' + ORD[i] + ":</b> " + esc(q.q) + '<div class="lines"></div><div class="lines"></div><div class="key">' + (q.a ? esc(q.a) : "الإجابة من الكتاب المقرر صفحة " + q.p) + "</div></div>";
     });
-    h += '<p class="muted" style="font-size:12px;margin-top:14px">إعداد: أ. بروج م. شعيب — ثانوية سلوى - نظام المسارات · مديرة المدرسة: أ. شريفة الصقر</p></div></div>';
+    h += '<p class="muted" style="font-size:12px;margin-top:14px">إعداد: أ. بروج م. شعيب — ثانوية سلوى - نظام المسارات · المديرة: أ. شريفة الصقر</p></div></div>';
     app.innerHTML = h;
     $("#wsK").onclick = function () { $("#ws").classList.toggle("showkey"); };
   }
