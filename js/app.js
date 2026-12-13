@@ -682,7 +682,7 @@
     function fields() {
       return '<div class="ws-head" style="display:flex;align-items:center;gap:10px;margin-bottom:6px">' +
         '<img src="assets/img/logo.png" alt="" style="height:40px;background:#fff;border-radius:6px;padding:2px">' +
-        "<div><b>ثانوية سلوى — نظام المسارات</b><div class=\"muted\">مادة القرآن الكريم · الصف العاشر · الفصل الأول</div></div></div>" +
+        "<div><b>ثانوية سلوى — نظام المسارات</b><div class=\"muted\">مادة القرآن الكريم · مرحلة تأسيسية مشتركة · الفصل الأول</div></div></div>" +
         "<h3 style=\"margin:0 0 6px\">" + esc(w.title) + "</h3>" +
         '<div class="muted">' + esc(w.subtitle) + "</div>" +
         '<div class="ws-fields"><div><label>الاسم</label><input></div><div><label>الصف</label><input></div><div><label>التاريخ</label><input></div></div>';

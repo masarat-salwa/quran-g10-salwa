@@ -46,7 +46,7 @@
     var nq = D.bank.length, nf = 0; D.lessons.forEach(function (l) { l.blocks.forEach(function (b) { if (b.type === "fig") nf++; }); });
     var s = st();
     var html = crumb("") +
-      '<div class="isl"><section class="isl-hero reveal"><div><div class="kick">مقرر التربية الإسلامية · QI101 · الصف العاشر · الفصل الدراسي الأول</div><h1>الدراسات الإسلامية</h1><p>دروس الكتاب المقرر بنصوصه وآياته وأحاديثه ورسوماته، مع بنك الأسئلة المعتمد</p></div><div class="sp"></div>' +
+      '<div class="isl"><section class="isl-hero reveal"><div><div class="kick">مقرر التربية الإسلامية · QI101 · مرحلة تأسيسية مشتركة · الفصل الدراسي الأول</div><h1>الدراسات الإسلامية</h1><p>دروس الكتاب المقرر بنصوصه وآياته وأحاديثه ورسوماته، مع بنك الأسئلة المعتمد</p></div><div class="sp"></div>' +
       '<div class="isl-stats"><div class="isl-stat"><b>' + D.units.length + '</b><span>وحدتان</span></div><div class="isl-stat"><b>' + D.lessons.length + '</b><span>درسًا</span></div><div class="isl-stat"><b>' + nq + '</b><span>سؤالًا</span></div><div class="isl-stat"><b>' + nf + '</b><span>رسمًا من الكتاب</span></div></div></section>' +
       progressHtml() +
       '<div class="isl-tools reveal">' +
@@ -167,7 +167,7 @@
     var qs = bankOf(id), off = qs.filter(function (q) { return q.src === "official" && q.a; }), sch = qs.filter(function (q) { return q.src === "school"; }), opn = qs.filter(function (q) { return q.src === "official" && !q.a; });
     var pick = off.slice(0, 4).concat(opn.slice(0, 2)).concat(sch).slice(0, 8);
     var h = crumb('<a href="#islamic/ws">أوراق العمل</a> / ' + esc(L.title)) + '<div class="isl"><div class="isl-filters no-print"><button class="isl-btn" id="wsK">نموذج الإجابة للمعلم</button><button class="isl-btn em" onclick="window.print()">طباعة</button></div>' +
-      '<div class="isl-ws" id="ws"><div class="wh"><img src="assets/img/logo.png" alt="شعار ثانوية سلوى"><div><b>ثانوية سلوى — نظام المسارات</b><div class="muted">التربية الإسلامية · الصف العاشر · الفصل الدراسي الأول</div></div></div>' +
+      '<div class="isl-ws" id="ws"><div class="wh"><img src="assets/img/logo.png" alt="شعار ثانوية سلوى"><div><b>ثانوية سلوى — نظام المسارات</b><div class="muted">التربية الإسلامية · مرحلة تأسيسية مشتركة · الفصل الدراسي الأول</div></div></div>' +
       '<h2 class="amiri" style="color:#0d4a44;margin:4px 0">ورقة عمل: ' + esc(L.title) + '</h2><div class="muted">صفحات الكتاب ' + esc(L.pages) + '</div><div class="fields"><span>الاسم:</span><span>الصف:</span><span>التاريخ:</span></div>';
     pick.forEach(function (q, i) {
       h += '<div class="wq"><b>السؤال ' + ORD[i] + ":</b> " + esc(q.q) + '<div class="lines"></div><div class="lines"></div><div class="key">' + (q.a ? esc(q.a) : "الإجابة من الكتاب المقرر صفحة " + q.p) + "</div></div>";
