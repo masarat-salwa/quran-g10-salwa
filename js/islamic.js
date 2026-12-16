@@ -1,4 +1,4 @@
-/* قسم الدراسات الإسلامية — يعمل دون اتصال */
+/* قسم الدراسات الإسلامية */
 (function () {
   var D = window.ISL_DATA; if (!D) return;
   var ISL = {};
@@ -20,7 +20,7 @@
     var s = st(), d = Object.keys(s.done).length, pct = Math.round(d * 100 / D.lessons.length);
     return '<div class="isl-pts"><b>النقاط: <span id="islPts">' + s.pts + '</span></b><div class="isl-bar"><i style="width:' + pct + '%"></i></div><span>' + d + " / " + D.lessons.length + " دروس</span></div>";
   }
-  function srcTag(q) { return '<span class="src ' + q.src + '">' + (q.src === "official" ? "بنك التوجيه الفني" : "بنك المدرسة") + "</span>"; }
+  function srcTag(q) { return '<span class="src ' + q.src + '">' + (q.src === "official" ? (q.a ? "بنك التوجيه الفني" : "بنك التوجيه الفني · بلا إجابة نموذجية") : "بنك مدرسة أخرى") + "</span>"; }
   function crumb(parts) { return '<p class="crumb no-print"><a href="#home">الرئيسية</a> / <a href="#islamic">الدراسات الإسلامية</a>' + (parts ? " / " + parts : "") + "</p>"; }
   function reveal(root) {
     var els = $$(".reveal", root);
@@ -46,7 +46,7 @@
     var nq = D.bank.length, nf = 0; D.lessons.forEach(function (l) { l.blocks.forEach(function (b) { if (b.type === "fig") nf++; }); });
     var s = st();
     var html = crumb("") +
-      '<div class="isl"><section class="isl-hero reveal"><div><div class="kick">مقرر التربية الإسلامية · QI101 · مرحلة تأسيسية مشتركة · الفصل الدراسي الأول</div><h1>الدراسات الإسلامية</h1><p>دروس الكتاب المقرر بنصوصه وآياته وأحاديثه ورسوماته، مع بنك الأسئلة المعتمد</p></div><div class="sp"></div>' +
+      '<div class="isl"><section class="isl-hero reveal"><div><div class="kick">الدراسات الإسلامية · QI101 (كتاب «التربية الإسلامية») · مرحلة تأسيسية مشتركة · الفصل الدراسي الأول</div><h1>الدراسات الإسلامية</h1><p>دروس الكتاب المقرر بنصوصه وآياته وأحاديثه ورسوماته، مع أسئلة للمراجعة من بنكي التوجيه الفني والمدرسة</p></div><div class="sp"></div>' +
       '<div class="isl-stats"><div class="isl-stat"><b>' + D.units.length + '</b><span>وحدتان</span></div><div class="isl-stat"><b>' + D.lessons.length + '</b><span>درسًا</span></div><div class="isl-stat"><b>' + nq + '</b><span>سؤالًا</span></div><div class="isl-stat"><b>' + nf + '</b><span>رسمًا من الكتاب</span></div></div></section>' +
       progressHtml() +
       '<div class="isl-tools reveal">' +
@@ -73,7 +73,7 @@
     var idx = D.lessons.indexOf(L), prev = D.lessons[idx - 1], next = D.lessons[idx + 1];
     var html = crumb('<a href="#islamic">الدروس</a> / ' + esc(L.title)) + '<div class="isl">' +
       '<header class="isl-lhead reveal"><span class="chip">' + esc(L.domain) + '</span><h1>' + esc(L.title) + '</h1><div class="meta">الوحدة التعلمية ' + (L.unit === 1 ? "الأولى" : "الثانية") + " · الدرس " + ORD[L.n - 1] + " · صفحات الكتاب " + esc(L.pages) + '</div>' +
-      '<div class="isl-actions no-print"><button class="isl-btn" id="islBoard">وضع السبورة</button><a class="isl-btn ghost" href="#islamic/ws/' + L.id + '">ورقة عمل</a><a class="isl-btn ghost" href="#islamic/bank/' + L.id + '">أسئلة الدرس</a><a class="isl-btn ghost" href="#book">عارض الكتاب</a></div></header>';
+      '<div class="isl-actions no-print"><button class="isl-btn" id="islBoard">وضع السبورة</button><a class="isl-btn ghost" href="#islamic/ws/' + L.id + '">ورقة عمل</a><a class="isl-btn ghost" href="#islamic/bank/' + L.id + '">أسئلة الدرس</a></div></header>';
     if (L.objectives.length) html += '<div class="isl-obj reveal"><h3>محتوى الدرس</h3><ul>' + L.objectives.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul></div>";
     html += '<article class="isl-body" id="islBody"><div class="bsec cur">';
     var secN = 0;
@@ -118,8 +118,8 @@
     var L = lesson(q.l);
     return '<div class="isl-q reveal"><div class="qt">' + (i + 1) + ". " + esc(q.q) + " " + srcTag(q) + "</div>" +
       '<div class="muted" style="font-size:12px">' + (L ? esc(L.title) + " · " : "") + "ص " + q.p + "</div>" +
-      (q.a ? '<div class="ans">' + esc(q.a) + "</div>" : '<div class="ans">الإجابة من الكتاب المقرر صفحة ' + q.p + "</div>") +
-      '<div class="row no-print"><button class="isl-btn ghost" data-a="show">إظهار الإجابة</button><button class="isl-btn" data-a="ok">أجبت صحيحًا (+2)</button><button class="isl-btn ghost" data-a="no">أحتاج مراجعة</button></div></div>';
+      (q.a ? '<div class="ans">' + esc(q.a) + "</div>" : '<div class="ans">لا توجد إجابة نموذجية في البنك — ارجع إلى الكتاب صفحة ' + q.p + "</div>") +
+      '<div class="row no-print"><button class="isl-btn ghost" data-a="show">' + (q.a ? "إظهار الإجابة" : "مكان الإجابة في الكتاب") + '</button><button class="isl-btn" data-a="ok">أجبت صحيحًا (+2)</button><button class="isl-btn ghost" data-a="no">أحتاج مراجعة</button></div></div>';
   }
   function bindQ(root) {
     $$(".isl-q", root).forEach(function (c) {
@@ -153,7 +153,7 @@
     draw();
   }
   function quranBankView(app) {
-    app.innerHTML = crumb("أسئلة القرآن الكريم") + '<div class="isl"><section class="isl-hero"><div><div class="kick">بنك إدارة التوجيه الفني</div><h1>أسئلة القرآن الكريم: الحفظ والتجويد</h1><p>تدريبات دروس الحفظ والتجويد المقررة، والإجابة من الكتاب المقرر</p></div></section><div class="isl-filters no-print"><button class="isl-btn" onclick="window.print()">طباعة</button><b>' + D.quranBank.length + ' سؤالًا</b></div>' +
+    app.innerHTML = crumb("أسئلة القرآن الكريم") + '<div class="isl"><section class="isl-hero"><div><div class="kick">بنك إدارة التوجيه الفني · الأسئلة بلا إجابات نموذجية</div><h1>أسئلة القرآن الكريم: الحفظ والتجويد</h1><p>تدريبات دروس الحفظ والتجويد المقررة، والإجابة من الكتاب المقرر</p></div></section><div class="isl-filters no-print"><button class="isl-btn" onclick="window.print()">طباعة</button><b>' + D.quranBank.length + ' سؤالًا</b></div>' +
       D.quranBank.map(function (q, i) { return '<div class="isl-q"><div class="qt">' + (i + 1) + ". " + esc(q.q) + " " + srcTag(q) + '</div><div class="muted" style="font-size:12px">كتاب القرآن الكريم · ص ' + q.p + "</div></div>"; }).join("") + "</div>";
   }
   /* ---------- worksheets ---------- */

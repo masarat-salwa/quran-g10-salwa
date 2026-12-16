@@ -1,4 +1,4 @@
-/* محراب التلاوة — تطبيق الموقع (يعمل دون اتصال، بلا fetch) */
+/* محراب التلاوة — تطبيق الموقع (بلا fetch) */
 (function () {
   "use strict";
   var S = window.SITE;
@@ -128,7 +128,7 @@
           '<img src="assets/img/quran_hero.jpg" alt="محراب ومصحف مغلق">' +
           '<div class="arch-cap"><div class="kicker">محراب التلاوة</div>' +
           " <h1>مادة القرآن الكريم</h1>" +
-          "<p>علوم القرآن والتجويد والحفظ — من الكتاب المقرر، ويعمل دون اتصال</p></div>" +
+          "<p>علوم القرآن والتجويد والحفظ — من الكتاب المقرر، ويعمل دون اتصال بعد أول فتح</p></div>" +
           '<div class="audio-bar">' +
             '<button type="button" class="play-btn" id="homePlay" aria-label="تشغيل">' + iconPlay() + "</button>" +
             "<div><div style=\"font-size:12px;color:#e8d7a3;margin-bottom:4px\">مراتب القراءة — تلاوة الشيخ الحصري</div>" +
@@ -189,7 +189,7 @@
 
   /* ---------- LESSONS ---------- */
   function renderLessons() {
-    var html = '<p class="crumb"><a href="#home">الرئيسية</a> / شرح الدروس</p><h2 class="section-title">دروس الكتاب — 10 دروس في أربع وحدات</h2><div class="units">';
+    var html = '<p class="crumb"><a href="#home">الرئيسية</a> / شرح الدروس</p><h2 class="section-title">دروس الكتاب — ' + S.lessons.length + ' درساً في أربع وحدات</h2><div class="units">';
     S.units.forEach(function (u) {
       html += '<div class="card unit-card"><div class="uh" style="background:linear-gradient(135deg,' + u.color + ',#0d4a44)">' +
         "<b>" + esc(u.title) + "</b><div style=\"font-size:12px;opacity:.9\">صفحات <bdi dir=\"ltr\">" + esc(u.pages) + "</bdi></div></div><ul class=\"lesson-list\">";
@@ -467,9 +467,9 @@
       '<div class="btn-row" style="margin-bottom:12px">' + tabs + "</div>" +
       '<div class="player">' +
         "<h3 id=\"plyMeta\"></h3>" +
-        '<div id="plyCrop" class="ayah-panel"><img src="' + g.crop + '" alt="لوحة الآيات من الكتاب المقرر"></div>' +
+        (g.crop ? '<div id="plyCrop" class="ayah-panel"><img src="' + g.crop + '" alt="لوحة الآيات من الكتاب المقرر"></div>' : '<div id="plyCrop"><p style="color:#f3e6c4;margin:6px 0 10px">' + esc(g.note || "") + '</p></div>') +
         '<div class="verse-now ayah-text" id="plyText"></div>' +
-        "<p class=\"muted\">التلاوة: " + esc(S.meta.reciter) + " — ملفات صوتية محلية تعمل دون اتصال</p>" +
+        "<p class=\"muted\">التلاوة: " + esc(S.meta.reciter) + " — ملفات صوتية محفوظة في الموقع</p>" +
         '<div class="controls">' +
           '<button type="button" class="play-btn" id="plyPlay">' + iconPlay() + "</button>" +
           '<button type="button" class="btn ghost" id="plyPrev">الآية السابقة</button>' +

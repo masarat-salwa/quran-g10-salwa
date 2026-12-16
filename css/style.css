@@ -318,3 +318,7 @@ hr.gold{border:0;border-top:1px solid var(--line);margin:14px 0}
   .site-footer.slimfoot{flex-wrap:wrap;white-space:normal;padding:6px 8px;row-gap:4px;max-width:100%;box-sizing:border-box}
   .site-footer.slimfoot span{min-width:0;overflow-wrap:anywhere}
 }
+
+/* footer disclaimer fix 2026-12-16 */
+.site-footer.slimfoot{flex-wrap:wrap!important;height:auto!important;max-width:100%;box-sizing:border-box}
+.site-footer.slimfoot .salwa-disclaimer{flex:0 0 100%;white-space:normal;padding-bottom:64px!important}
