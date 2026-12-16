@@ -1,4 +1,4 @@
-const CACHE='quran-qi101-v3';
+const CACHE='quran-qi101-v4';
 const CORE=['privacy.html', 'privacy.js', './', 'assets/img/logo.png', 'css/fonts.css', 'css/islamic.css', 'css/style.css', 'fonts/Amiri-Bold.ttf', 'fonts/Amiri-Regular.ttf', 'fonts/NotoNaskh.ttf', 'fonts/Tajawal-Bold.ttf', 'fonts/Tajawal-Medium.ttf', 'fonts/Tajawal-Regular.ttf', 'index.html', 'js/app.js', 'js/data.js', 'js/islamic.js', 'js/islamic_data.js', 'plan.html'];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
