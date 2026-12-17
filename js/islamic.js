@@ -6,7 +6,6 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function pg(t) { return '<bdi dir="ltr">' + esc(t) + "</bdi>"; }
   function lesson(id) { for (var i = 0; i < D.lessons.length; i++) if (D.lessons[i].id === +id) return D.lessons[i]; return null; }
   function bankOf(id) { return D.bank.filter(function (q) { return q.l === +id; }); }
   function unitLessons(u) { return D.lessons.filter(function (l) { return l.unit === +u; }); }
@@ -59,9 +58,9 @@
       '<a href="#islamic/quran-bank">أسئلة القرآن الكريم<small>حفظ وتجويد — بنك التوجيه الفني</small></a></div>' +
       '<div class="isl-units">';
     D.units.forEach(function (u) {
-      html += '<div class="isl-unit reveal"><div class="uh"><b>' + esc(u.title) + "</b><div>" + (u.sub ? esc(u.sub) + " · " : "") + "صفحات " + pg(u.pages) + "</div></div><ol>";
+      html += '<div class="isl-unit reveal"><div class="uh"><b>' + esc(u.title) + "</b><div>" + (u.sub ? esc(u.sub) + " · " : "") + "صفحات " + esc(u.pages) + "</div></div><ol>";
       unitLessons(u.id).forEach(function (l, i) {
-        html += '<li><span class="no">' + (i + 1) + '</span><div><a href="#islamic/l/' + l.id + '">' + esc(l.title) + '</a><div class="dm">' + esc(l.domain) + " · ص " + pg(l.pages) + "</div></div>" + (s.done[l.id] ? '<span class="done">✓ تم</span>' : "") + "</li>";
+        html += '<li><span class="no">' + (i + 1) + '</span><div><a href="#islamic/l/' + l.id + '">' + esc(l.title) + '</a><div class="dm">' + esc(l.domain) + " · ص " + esc(l.pages) + "</div></div>" + (s.done[l.id] ? '<span class="done">✓ تم</span>' : "") + "</li>";
       });
       html += "</ol></div>";
     });
@@ -73,7 +72,7 @@
     var L = lesson(id); if (!L) { location.hash = "#islamic"; return; }
     var idx = D.lessons.indexOf(L), prev = D.lessons[idx - 1], next = D.lessons[idx + 1];
     var html = crumb('<a href="#islamic">الدروس</a> / ' + esc(L.title)) + '<div class="isl">' +
-      '<header class="isl-lhead reveal"><span class="chip">' + esc(L.domain) + '</span><h1>' + esc(L.title) + '</h1><div class="meta">الوحدة التعلمية ' + (L.unit === 1 ? "الأولى" : "الثانية") + " · الدرس " + ORD[L.n - 1] + " · صفحات الكتاب " + pg(L.pages) + '</div>' +
+      '<header class="isl-lhead reveal"><span class="chip">' + esc(L.domain) + '</span><h1>' + esc(L.title) + '</h1><div class="meta">الوحدة التعلمية ' + (L.unit === 1 ? "الأولى" : "الثانية") + " · الدرس " + ORD[L.n - 1] + " · صفحات الكتاب " + esc(L.pages) + '</div>' +
       '<div class="isl-actions no-print"><button class="isl-btn" id="islBoard">وضع السبورة</button><a class="isl-btn ghost" href="#islamic/ws/' + L.id + '">ورقة عمل</a><a class="isl-btn ghost" href="#islamic/bank/' + L.id + '">أسئلة الدرس</a></div></header>';
     if (L.objectives.length) html += '<div class="isl-obj reveal"><h3>محتوى الدرس</h3><ul>' + L.objectives.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul></div>";
     html += '<article class="isl-body" id="islBody"><div class="bsec cur">';
@@ -93,20 +92,10 @@
     html += "</div></article>";
     // assessment from bank
     var qs = bankOf(L.id);
-    if (qs.length) {
     html += '<section class="isl-sec"><h2>تقويم الدرس — من بنك الأسئلة</h2><p class="muted">اضغط «إظهار الإجابة» ثم قيّم إجابتك لتحصل على النقاط.</p>';
     qs.slice(0, 12).forEach(function (q, i) { html += qCard(q, i); });
     if (qs.length > 12) html += '<a class="isl-btn em" href="#islamic/bank/' + L.id + '">جميع أسئلة الدرس (' + qs.length + ")</a>";
     html += "</section>";
-    }
-    if (L.review && L.review.length) {
-      html += '<section class="isl-sec isl-review"><h2>مراجعة الدرس — اختر الإجابة الصحيحة</h2><p class="muted">اختر الإجابة، وستظهر لك النتيجة مباشرة.</p>';
-      L.review.forEach(function (r, i) {
-        var opts = shuffle(r.opts.map(function (o, k) { return { o: o, ok: k === r.a }; }));
-        html += '<div class="isl-q isl-rq reveal" data-done="0"><div class="qt">' + (i + 1) + ". " + esc(r.q) + '</div><div class="isl-opts">' + opts.map(function (x) { return '<button data-ok="' + (x.ok ? 1 : 0) + '">' + esc(x.o) + "</button>"; }).join("") + '</div><div class="isl-rres" aria-live="polite"></div></div>';
-      });
-      html += '<div class="isl-rscore" id="islRScore"></div></section>';
-    }
     if (L.exercises.length) {
       html += '<section class="isl-sec"><h2>أسئلة الكتاب</h2>';
       L.exercises.forEach(function (e) { html += '<div class="isl-card reveal"><b>' + esc(e.q) + "</b><ol style=\"list-style:none;padding:0;margin:6px 0 0\">" + e.items.map(function (t) { return "<li style=\"margin:4px 0\">" + esc(t) + "</li>"; }).join("") + "</ol></div>"; });
@@ -118,20 +107,6 @@
     html += timerHtml() + "</div>";
     app.innerHTML = html; reveal(app); bindQ(app); bindTimer();
     $("#islDone").onclick = function () { markDone(L.id); this.textContent = "✓ تم تسجيل الدرس"; };
-    $$(".isl-rq", app).forEach(function (c) {
-      $$(".isl-opts button", c).forEach(function (btn) {
-        btn.onclick = function () {
-          if (c.getAttribute("data-done") === "1") return; c.setAttribute("data-done", "1");
-          var ok = btn.getAttribute("data-ok") === "1";
-          $$(".isl-opts button", c).forEach(function (x) { x.disabled = true; if (x.getAttribute("data-ok") === "1") x.classList.add("right"); });
-          if (!ok) btn.classList.add("wrong");
-          $(".isl-rres", c).textContent = ok ? "✓ إجابة صحيحة" : "✗ إجابة غير صحيحة — الإجابة الصحيحة موضحة بالأخضر";
-          if (ok) addPts(1);
-          var all = $$(".isl-rq", app), done = all.filter(function (x) { return x.getAttribute("data-done") === "1"; });
-          if (done.length === all.length) { var sc = all.filter(function (x) { return !x.querySelector(".isl-opts button.wrong"); }).length; $("#islRScore").textContent = "نتيجتك: " + sc + " / " + all.length; }
-        };
-      });
-    });
     var secs = $$("#islBody .bsec"), cur = 0;
     function show(k) { cur = Math.max(0, Math.min(secs.length - 1, k)); secs.forEach(function (s, i) { s.classList.toggle("cur", i === cur); }); $$(".reveal", secs[cur]).forEach(function (e) { e.classList.add("vis"); }); window.scrollTo(0, 0); }
     $("#islBoard").onclick = function () { document.documentElement.classList.add("isl-board"); show(0); if (document.documentElement.requestFullscreen) { try { document.documentElement.requestFullscreen().catch(function () {}); } catch (e) {} } };
@@ -184,7 +159,7 @@
   /* ---------- worksheets ---------- */
   function wsHub(app) {
     var h = crumb("أوراق العمل") + '<div class="isl"><h2 class="section-title">أوراق العمل — ورقة لكل درس مع نموذج الإجابة</h2><div class="isl-grid">';
-    D.lessons.forEach(function (l) { h += '<a class="isl-card" style="text-decoration:none;color:inherit" href="#islamic/ws/' + l.id + '"><b style="color:#0d4a44">' + esc(l.title) + '</b><div class="muted">' + esc(l.domain) + " · ص " + pg(l.pages) + "</div></a>"; });
+    D.lessons.forEach(function (l) { h += '<a class="isl-card" style="text-decoration:none;color:inherit" href="#islamic/ws/' + l.id + '"><b style="color:#0d4a44">' + esc(l.title) + '</b><div class="muted">' + esc(l.domain) + " · ص " + esc(l.pages) + "</div></a>"; });
     app.innerHTML = h + "</div></div>";
   }
   function wsView(app, id) {
@@ -194,9 +169,8 @@
     var h = crumb('<a href="#islamic/ws">أوراق العمل</a> / ' + esc(L.title)) + '<div class="isl"><div class="isl-filters no-print"><button class="isl-btn" id="wsK">نموذج الإجابة للمعلم</button><button class="isl-btn em" onclick="window.print()">طباعة</button></div>' +
       '<div class="isl-ws" id="ws"><div class="wh"><img src="assets/img/logo.png" alt="شعار ثانوية سلوى"><div><b>ثانوية سلوى — نظام المسارات</b><div class="muted">التربية الإسلامية · مرحلة تأسيسية مشتركة · الفصل الدراسي الأول</div></div></div>' +
       '<h2 class="amiri" style="color:#0d4a44;margin:4px 0">ورقة عمل: ' + esc(L.title) + '</h2><div class="muted">صفحات الكتاب ' + esc(L.pages) + '</div><div class="fields"><span>الاسم:</span><span>الصف:</span><span>التاريخ:</span></div>';
-    if (!pick.length && L.exercises && L.exercises.length) L.exercises.forEach(function (e) { pick.push({ q: esc(e.q) + (e.items.length ? "<br>" + e.items.map(esc).join("<br>") : ""), a: "", p: (L.pages || "").split("–")[0], raw: true }); });
     pick.forEach(function (q, i) {
-      h += '<div class="wq"><b>السؤال ' + ORD[i] + ":</b> " + (q.raw ? q.q : esc(q.q)) + '<div class="lines"></div><div class="lines"></div><div class="key">' + (q.a ? esc(q.a) : "الإجابة من الكتاب المقرر صفحة " + q.p) + "</div></div>";
+      h += '<div class="wq"><b>السؤال ' + ORD[i] + ":</b> " + esc(q.q) + '<div class="lines"></div><div class="lines"></div><div class="key">' + (q.a ? esc(q.a) : "الإجابة من الكتاب المقرر صفحة " + q.p) + "</div></div>";
     });
     h += '<p class="muted" style="font-size:12px;margin-top:14px">إعداد: أ. بروج م. شعيب — ثانوية سلوى - نظام المسارات · المديرة: أ. شريفة عبدالعزيز سعود الصقر · المديرات المساعدات: أ. إيمان عبدالوهاب جاسم عبدالله / أ. معالي عواد حربي الحيص</p></div></div>';
     app.innerHTML = h;
