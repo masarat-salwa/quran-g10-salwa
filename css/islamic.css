@@ -126,3 +126,6 @@ html.isl-board .isl-body .bsec.cur{display:block}
 html.isl-board .isl-bnav{display:flex;position:fixed;bottom:16px;right:16px;z-index:60;gap:8px}
 @media (max-width:600px){.isl-hero h1{font-size:30px}.isl-lhead h1{font-size:26px}.isl-body{padding:12px}.isl-body p{font-size:16px}.isl-match{grid-template-columns:1fr}.isl-ws .fields{grid-template-columns:1fr}.isl-home-card{flex-wrap:wrap}.isl-body h3.sec{font-size:21px}}
 @media print{.site-header,.site-footer,.no-print,.isl-timer,.isl-bnav{display:none!important}.isl-ws{border:0}.isl-q .ans{display:block}body{background:#fff}}
+
+.isl-rres{margin-top:6px;font-weight:700;color:#0d4a44}
+.isl-rscore{margin-top:10px;font-weight:700;font-size:18px;color:#0d4a44}
