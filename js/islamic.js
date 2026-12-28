@@ -137,7 +137,7 @@
   /* ---------- bank ---------- */
   function bankView(app, lid) {
     var opts = '<option value="">كل الدروس</option>' + D.lessons.map(function (l) { return '<option value="' + l.id + '"' + (+lid === l.id ? " selected" : "") + ">" + esc(l.title) + "</option>"; }).join("");
-    app.innerHTML = crumb("بنك الأسئلة") + '<div class="isl"><section class="isl-hero"><div><div class="kick">بنك الأسئلة</div><h1>بنك أسئلة الدراسات الإسلامية</h1><p>المصدر الأول: بنك إدارة التوجيه الفني للتربية الإسلامية (بنك أ. فاطمة الكندري)، والمصدر الثاني: بنك مدرسة الأصمعي الثانوية (أ. يعقوب) بإجاباته. ما لم ترد إجابته في المصدر عُلّم بلا إجابة موثقة مع رابط صفحة كتاب الدراسات الإسلامية</p></div></section>' +
+    app.innerHTML = crumb("بنك الأسئلة") + '<div class="isl"><section class="isl-hero"><div><div class="kick">بنك الأسئلة</div><h1>بنك أسئلة الدراسات الإسلامية</h1><p>المصدر الأول: بنك إدارة التوجيه الفني للتربية الإسلامية (بنك أ. فاطمة الكندري)، والمصدر الثاني: بنك مدرسة الأصمعي الثانوية (أ. يعقوب) بإجاباته. أسئلة التوجيه مجمعة بإجاباتها من البنك نفسه، وكل سؤال مربوط بصفحة كتاب الدراسات الإسلامية</p></div></section>' +
       '<div class="isl-filters no-print"><select id="fU"><option value="">كل الوحدات</option><option value="1">الوحدة الأولى</option><option value="2">الوحدة الثانية</option></select><select id="fL">' + opts + '</select><select id="fS"><option value="">كل المصادر</option><option value="official">بنك التوجيه الفني</option><option value="school">بنك المدرسة</option></select><input id="fQ" type="search" placeholder="ابحث في الأسئلة"><label><input type="checkbox" id="fA"> إظهار الإجابات</label><button class="isl-btn" id="fP">طباعة</button><b id="fN"></b></div><div id="fList"></div></div>';
     function draw() {
       var u = $("#fU").value, l = $("#fL").value, s = $("#fS").value, t = $("#fQ").value.trim();
@@ -310,7 +310,7 @@
     document.documentElement.classList.remove("isl-board");
     var p = location.hash.replace(/^#/, "").split("/");
     if (p[1] === "book") bookView(app, p[2]);
-    if (p[1] === "l") lessonView(app, p[2]);
+    else if (p[1] === "l") lessonView(app, p[2]);
     else if (p[1] === "bank") bankView(app, p[2]);
     else if (p[1] === "quran-bank") quranBankView(app);
     else if (p[1] === "ws" && p[2]) wsView(app, p[2]);
