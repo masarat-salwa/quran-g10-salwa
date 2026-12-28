@@ -136,7 +136,7 @@
             '<div class="modes" id="homeModes">' + modes + "</div>" +
           "</div></div></div></section>" +
         '<aside class="card">' +
-          " <h3>عارض الكتاب — من صفحات المقرر</h3>" +
+          " <h3>عارض كتاب القرآن الكريم — من صفحات المقرر</h3>" +
           '<div class="book-spread">' +
             '<img src="assets/img/quran_cover.jpg" alt="غلاف الكتاب">' +
             '<div class="spine"></div>' +
@@ -147,6 +147,7 @@
             '<a href="#hifz">محاكاة التلاوة</a>' +
             '<a href="#games">اختبار قصير</a>' +
             '<a href="#worksheets">ورقة عمل للطباعة</a>' +
+            '<a href="#islamic/book">عارض كتاب الدراسات الإسلامية كاملاً</a>' +
           "</div>" +
         "</aside></div>";
 
@@ -216,7 +217,7 @@
       var g = groupById(b.group);
       return '<div class="ayah-panel"><img src="' + g.crop + '" alt="لوحة الآيات من الكتاب المقرر"></div>' +
         '<div class="btn-row"><a class="btn" href="#hifz/' + g.id + '">محاكاة التلاوة والحفظ</a>' +
-        '<a class="btn ghost" href="#book/' + (g.mushafPage + 1) + '">صفحة الكتاب</a></div>';
+        '<a class="btn ghost" href="#book/' + (g.mushafPage + 1) + '">صفحة كتاب القرآن الكريم</a></div>';
     }
     if (b.type === "vocab") {
       var rows = b.rows.map(function (r) {
@@ -379,7 +380,7 @@
     html += '<div class="btn-row">';
     if (prev) html += '<a class="btn ghost" href="#lesson/' + prev.id + '">الدرس السابق: ' + esc(prev.title) + "</a>";
     if (next) html += '<a class="btn" href="#lesson/' + next.id + '">الدرس التالي: ' + esc(next.title) + "</a>";
-    html += '<a class="btn gold" href="#book/' + L.pdfFrom + '">عرض صفحات الكتاب</a></div>';
+    html += '<a class="btn gold" href="#book/' + L.pdfFrom + '">عرض صفحات كتاب القرآن الكريم</a></div>';
     app.innerHTML = html;
     bindExercises(app, L.exercises || []);
   }
@@ -642,8 +643,9 @@
     }).join("");
     var blank = S.book.blanks.indexOf(n) >= 0 ? '<p class="muted">هذه الصفحة فارغة في الكتاب.</p>' : "";
     app.innerHTML =
-      '<p class="crumb"><a href="#home">الرئيسية</a> / عارض الكتاب</p>' +
-      '<h2 class="section-title">عارض الكتاب — من صفحات المقرر</h2>' +
+      '<p class="crumb"><a href="#home">الرئيسية</a> / عارض كتاب القرآن الكريم</p>' +
+      '<h2 class="section-title">عارض كتاب القرآن الكريم — من صفحات المقرر</h2>' +
+      '<p class="muted">هذا كتاب القرآن الكريم (حفظ وتجويد). كتاب الدراسات الإسلامية QI101 كاملاً في <a href="#islamic/book">عارض كتاب الدراسات الإسلامية</a>.</p>' +
       '<div class="viewer">' +
         '<div class="pager">' +
           '<a class="btn ghost" href="#book/' + Math.max(1, n - 1) + '">السابق</a>' +
